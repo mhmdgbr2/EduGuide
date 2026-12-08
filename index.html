@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل د. محمد شرابي الشامل للأدوات الرقمية والذكاء الاصطناعي في التعليم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --secondary: #0d9488;
+            --gold: #d97706;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.12);
+            --radius: 14px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #020617;
+            --primary-light: #0f172a;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --secondary: #2dd4bf;
+            --gold: #fbbf24;
+            --bg-body: #0b1120;
+            --bg-card: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Header & Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0d9488 100%);
+            color: #ffffff;
+            padding: 3.5rem 1.5rem 4.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .hero-controls {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.5rem;
+            z-index: 10;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.35rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            max-width: 780px;
+            margin: 0 auto 1.75rem;
+            color: #e2e8f0;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-pill {
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.5rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .stat-pill span {
+            color: #38bdf8;
+            font-size: 1.1rem;
+            margin-left: 0.35rem;
+        }
+
+        /* Search & Filter Section */
+        .controls-wrapper {
+            max-width: 1280px;
+            margin: -2.2rem auto 2rem;
+            padding: 0 1.25rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        .search-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 3rem 0.9rem 1.25rem;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            max-height: 145px;
+            overflow-y: auto;
+            padding-bottom: 0.25rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        /* Main Container & Sections */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto 4rem;
+            padding: 0 1.25rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 1.5rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .category-count {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* Cards Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            position: relative;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .tool-card.new-badge::after {
+            content: "مُضاف حديثاً";
+            position: absolute;
+            top: 0.85rem;
+            left: 0.85rem;
+            background: rgba(13, 148, 136, 0.14);
+            color: var(--secondary);
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.15rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .tool-top {
+            margin-bottom: 1rem;
+        }
+
+        .tool-name {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+            padding-left: 4.5rem;
+        }
+
+        .tool-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .tool-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.85rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .tool-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-body);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .visit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.42rem 0.95rem;
+            border-radius: 8px;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .visit-btn:hover {
+            background: var(--accent-hover);
+            transform: scale(1.03);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3.5rem 1rem;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border-color);
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 2.5rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2.25rem 1rem;
+            font-size: 0.92rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        footer strong {
+            color: #38bdf8;
+        }
+
+        /* Scroll to top */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            z-index: 99;
+            transition: transform 0.2s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 4rem 1rem 3.5rem;
+            }
+            .hero-controls {
+                left: 1rem;
+                top: 1rem;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-controls">
+            <button class="theme-btn" id="themeToggle" title="تبديل المظهر">
+                <i class="fa-solid fa-moon"></i>
+                <span>الوضع الليلي</span>
+            </button>
+        </div>
+        <div class="hero-badge"><i class="fa-solid fa-graduation-cap"></i> بوابة تكنولوجيا التعليم والتحول الرقمي</div>
+        <h1>دليل د. محمد شرابي الشامل للأدوات الرقمية والذكاء الاصطناعي</h1>
+        <p>موسوعة تفاعلية مُحدَّثة تجمع أهم منصات الذكاء الاصطناعي، الاختبارات الإلكترونية، أوراق العمل التفاعلية، وأدوات البحث العلمي والتعليم الرقمي في مكان واحد.</p>
+        <div class="stats-bar">
+            <div class="stat-pill"><span id="totalCategories">16</span> قسم تعليمي متخصص</div>
+            <div class="stat-pill"><span id="totalTools">0</span> أداة ومنصة رقمية</div>
+            <div class="stat-pill"><span>100%</span> روابط مباشرة ومُحدَّثة</div>
+        </div>
+    </header>
+
+    <div class="controls-wrapper">
+        <div class="search-card">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="ابحث باسم الأداة أو الوظيفة (مثال: اختبارات، PDF، أوراق عمل، عرض تقديمي، بحث علمي)...">
+            </div>
+            <div class="filter-pills" id="filterPills">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" id="mainContainer">
+        <div class="no-results" id="noResults">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>لم يتم العثور على نتائج مطابقة لبحثك</h3>
+            <p>جرّب البحث بكلمة مفتاحية أخرى أو اختر "الكل" لعرض جميع الأدوات.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>إعداد وتطوير: <strong>د. محمد جابر محمد شرابي</strong> — خبير تكنولوجيا التعليم والتدريب الرقمي</p>
+        <p style="font-size: 0.82rem; margin-top: 0.35rem; opacity: 0.8;">تم التحديث والتجميع الشامل لجميع المواقع التعليمية والاختبارات الإلكترونية وأدوات الذكاء الاصطناعي</p>
+    </footer>
+
+    <button id="scrollTopBtn" title="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script>
+        const categoriesData = [
+            {
+                id: "ai-chat",
+                title: "1- نماذج الدردشة وأدلة الذكاء الاصطناعي",
+                icon: "fa-robot",
+                tools: [
+                    { name: "ChatGPT", url: "https://chatgpt.com/", desc: "نموذج المحادثة الأشهر من OpenAI للكتابة، التحليل، البرمجة، وتوليد المحتوى التعليمي.", tag: "محادثة ذكية" },
+                    { name: "Gemini", url: "https://gemini.google.com/", desc: "مساعد جوجل الذكي المتكامل مع خدمات Google Workspace لتحليل الملفات والبحث.", tag: "محادثة ذكية" },
+                    { name: "DeepSeek", url: "https://chat.deepseek.com/", desc: "نموذج ذكاء اصطناعي متقدم يتميز بقدرات فائقة في التفكير المنطقي والرياضيات والبرمجة.", tag: "تفكير منطقي" },
+                    { name: "Microsoft Copilot", url: "https://copilot.microsoft.com/", desc: "مساعد مايكروسوفت المدعوم بالبحث الحي وتوليد الصور والتكامل مع أوفيس.", tag: "مساعد رقمي" },
+                    { name: "Perplexity AI", url: "https://www.perplexity.ai/", desc: "محرك إجابات وبحث مدعوم بالذكاء الاصطناعي يوثق كل معلومة بمصادرها المباشرة.", tag: "بحث موثق" },
+                    { name: "Fanar (فنار)", url: "https://fanar.qa/", desc: "نموذج ذكاء اصطناعي عربي متطور مصمم لفهم اللغة العربية والثقافة الإسلامية بدقة.", tag: "ذكاء عربي" },
+                    { name: "Claude AI", url: "https://claude.ai/", desc: "نموذج متميز في تحليل المستندات الطويلة والكتابة الأكاديمية والأدبية الدقيقة.", tag: "تحليل نصوص", isNew: true },
+                    { name: "Futurepedia", url: "https://www.futurepedia.io/", desc: "أكبر دليل متجدد يومياً لاكتشاف وتصنيف آلاف أدوات الذكاء الاصطناعي.", tag: "دليل أدوات" },
+                    { name: "FutureTools", url: "https://www.futuretools.io/", desc: "منصة تجمع وتصنف أحدث أدوات الذكاء الاصطناعي مع شروحات وتقييمات.", tag: "دليل أدوات" }
+                ]
+            },
+            {
+                id: "e-exams",
+                title: "2- الاختبارات الإلكترونية والتقييم التفاعلي",
+                icon: "fa-clipboard-check",
+                tools: [
+                    { name: "Quizizz", url: "https://quizizz.com/", desc: "منصة اختبارات تفاعلية ممتعة تدعم التلعيب والتقارير الفورية والذكاء الاصطناعي.", tag: "اختبارات تفاعلية" },
+                    { name: "Kahoot!", url: "https://kahoot.com/", desc: "أشهر منصة مسابقات تعليمية تفاعلية حية داخل الفصول الدراسية وعن بُعد.", tag: "مسابقات حية" },
+                    { name: "Wordwall", url: "https://wordwall.net/", desc: "إنشاء أنشطة واختبارات وألعاب تعليمية تفاعلية وقابلة للطباعة بسهولة.", tag: "ألعاب تعليمية" },
+                    { name: "Blooket", url: "https://www.blooket.com/", desc: "تحويل الأسئلة والاختبارات إلى ألعاب تنافسية شيقة تزيد من حماس الطلاب.", tag: "تلعيب التعليم" },
+                    { name: "Socrative", url: "https://www.socrative.com/", desc: "أداة تقييم تكويني فوري لقياس فهم الطلاب أثناء الحصة عبر اختبارات سريعة.", tag: "تقييم فوري" },
+                    { name: "Quizalize", url: "https://www.quizalize.com/", desc: "منصة اختبارات ذكية تصنف الطلاب تلقائياً حسب مستواهم وتقترح أنشطة علاجية.", tag: "تعليم متمايز" },
+                    { name: "Diffit", url: "https://web.diffit.me/", desc: "توليد نصوص قرائية وأسئلة واختبارات متدرجة المستوى تناسب قدرات كل طالب.", tag: "ذكاء اصطناعي" },
+                    { name: "Wooflash", url: "https://www.wooflash.com/", desc: "منصة مراجعة واختبارات ذكية تعتمد على التكرار المتباعد والذكاء الاصطناعي.", tag: "مراجعة ذكية" },
+                    { name: "Quizgecko (AI Quiz Maker)", url: "https://quizgecko.com/", desc: "تحويل أي نص أو ملف أو رابط إلى اختبار إلكتروني متكامل بالذكاء الاصطناعي.", tag: "توليد أسئلة" },
+                    { name: "Jotform Quiz Maker", url: "https://www.jotform.com/quiz-maker/", desc: "تصميم نماذج واختبارات إلكترونية احترافية مع تصحيح تلقائي وإرسال النتائج.", tag: "نماذج اختبارات" },
+                    { name: "Google Forms", url: "https://docs.google.com/forms/", desc: "أداة جوجل المجانية لإنشاء الاختبارات الإلكترونية ذاتية التصحيح وتحليل الدرجات.", tag: "اختبارات سحابية", isNew: true },
+                    { name: "Microsoft Forms", url: "https://forms.office.com/", desc: "إنشاء اختبارات واستطلاعات تعليمية وتصدير نتائجها مباشرة إلى Excel.", tag: "اختبارات سحابية", isNew: true },
+                    { name: "Quizlet", url: "https://quizlet.com/", desc: "بطاقات تعليمية واختبارات تفاعلية لحفظ المفاهيم والمصطلحات العلمية واللغات.", tag: "بطاقات واختبارات", isNew: true },
+                    { name: "Gimkit", url: "https://www.gimkit.com/", desc: "لعبة اختبارات استراتيجية يكسب فيها الطلاب نقاطاً افتراضية لتطوير أدائهم.", tag: "تلعيب التعليم", isNew: true },
+                    { name: "Mentimeter", url: "https://www.mentimeter.com/", desc: "عروض تفاعلية واستطلاعات رأي واختبارات سريعة تظهر نتائجها لحظياً على الشاشة.", tag: "تفاعل حي", isNew: true },
+                    { name: "Nearpod", url: "https://nearpod.com/", desc: "دمج الشرائح التعليمية مع الاختبارات القصيرة والأنشطة التفاعلية في درس واحد.", tag: "دروس تفاعلية", isNew: true },
+                    { name: "Edpuzzle", url: "https://edpuzzle.com/", desc: "تحويل أي فيديو تعليمي إلى اختبار تفاعلي يتوقف لطرح أسئلة على الطالب.", tag: "فيديو تفاعلي", isNew: true },
+                    { name: "Plickers", url: "https://get.plickers.com/", desc: "إجراء اختبارات سريعة في الفصل باستخدام بطاقات ورقية وكاميرا هاتف المعلم فقط.", tag: "تقييم بدون أجهزة", isNew: true },
+                    { name: "Testmoz", url: "https://testmoz.com/", desc: "منشئ اختبارات إلكترونية بسيط وسريع لا يتطلب تسجيل حساب للطلاب.", tag: "اختبارات سريعة", isNew: true },
+                    { name: "ProProfs Quiz Maker", url: "https://www.proprofs.com/quiz-school/", desc: "منصة احترافية لإنشاء اختبارات تدريبية وإصدار شهادات اجتياز تلقائية.", tag: "شهادات واختبارات", isNew: true }
+                ]
+            },
+            {
+                id: "worksheets",
+                title: "3- مواقع أوراق العمل التفاعلية (قسم مُضاف)",
+                icon: "fa-file-pen",
+                tools: [
+                    { name: "Liveworksheets", url: "https://www.liveworksheets.com/", desc: "تحويل أوراق العمل التقليدية (PDF/Word) إلى أوراق عمل تفاعلية ذاتية التصحيح.", tag: "أوراق تفاعلية", isNew: true },
+                    { name: "Wizer.me", url: "https://app.wizer.me/", desc: "تصميم أوراق عمل رقمية غنية بالصوت والفيديو وأسئلة التوصيل والاختيار.", tag: "تصميم أوراق", isNew: true },
+                    { name: "Topworksheets", url: "https://www.topworksheets.com/", desc: "منصة متطورة لإنشاء ومشاركة أوراق العمل التفاعلية مع تصحيح فوري.", tag: "أوراق تفاعلية", isNew: true },
+                    { name: "TeacherMade", url: "https://teachermade.com/", desc: "تحويل ملفات PDF والصور إلى أنشطة وأوراق عمل رقمية تفاعلية بسهولة.", tag: "تحويل PDF", isNew: true },
+                    { name: "Formative", url: "https://www.formative.com/", desc: "أوراق عمل وتقييمات حية تتيح للمعلم متابعة إجابات الطلاب لحظة بلحظة.", tag: "متابعة حية", isNew: true },
+                    { name: "Classkick", url: "https://classkick.com/", desc: "توزيع أوراق عمل رقمية وتقديم تغذية راجعة صوتية وكتابية فورية لكل طالب.", tag: "تغذية راجعة", isNew: true },
+                    { name: "Canva Worksheets", url: "https://www.canva.com/worksheets/templates/", desc: "آلاف القوالب الجاهزة لتصميم أوراق عمل تعليمية جذابة وقابلة للطباعة أو المشاركة.", tag: "قوالب تصميم", isNew: true },
+                    { name: "Education.com", url: "https://www.education.com/worksheets/", desc: "مكتبة ضخمة تضم آلاف أوراق العمل المصنفة حسب المرحلة الدراسية والمادة.", tag: "مكتبة جاهزة", isNew: true }
+                ]
+            },
+            {
+                id: "pdf-tools",
+                title: "4- التعامل مع ملفات PDF (تعديل، مناقشة، بودكاست)",
+                icon: "fa-file-pdf",
+                tools: [
+                    { name: "NotebookLM", url: "https://notebooklm.google.com/", desc: "أداة جوجل لتحليل الكتب والملفات وتحويل ملفات PDF إلى بودكاست صوتي تفاعلي.", tag: "بودكاست وملخصات" },
+                    { name: "iLovePDF", url: "https://www.ilovepdf.com/ar", desc: "مجموعة أدوات شاملة لدمج، تقسيم، ضغط، وتحويل ملفات PDF إلى Word والعكس.", tag: "تعديل وتحويل" },
+                    { name: "PDF24 Tools", url: "https://tools.pdf24.org/ar/", desc: "أدوات مجانية بالكامل وسريعة لمعالجة وتحرير وتأمين ملفات PDF أونلاين.", tag: "أدوات مجانية" },
+                    { name: "ChatPDF", url: "https://www.chatpdf.com/", desc: "التحدث مع أي ملف PDF وطرح الأسئلة واستخراج الملخصات وحل الواجبات منه.", tag: "مناقشة ملفات" },
+                    { name: "SciSpace (Typeset)", url: "https://typeset.io/", desc: "قراءة وفهم الأوراق البحثية وملفات PDF العلمية وشرح المعادلات والجداول.", tag: "أبحاث PDF" },
+                    { name: "ChatDOC", url: "https://chatdoc.com/", desc: "مساعد ذكي لقراءة المستندات واستخراج البيانات بدقة مع الإشارة لرقم الصفحة.", tag: "تحليل مستندات", isNew: true }
+                ]
+            },
+            {
+                id: "presentations",
+                title: "5- تصميم العروض التقديمية بالذكاء الاصطناعي",
+                icon: "fa-display",
+                tools: [
+                    { name: "Gamma AI", url: "https://gamma.app/", desc: "إنشاء عروض تقديمية وصفحات ويب تفاعلية احترافية من مجرد فكرة أو نص في ثوانٍ.", tag: "توليد عروض" },
+                    { name: "Beautiful.ai", url: "https://www.beautiful.ai/", desc: "برنامج عروض تقديمية ذكي ينسق الشرائح تلقائياً وفق قواعد التصميم الاحترافي.", tag: "تنسيق ذكي" },
+                    { name: "SlidesAI", url: "https://www.slidesai.io/", desc: "إضافة تحويل النصوص الطويلة إلى شرائح Google Slides أو PowerPoint تلقائياً.", tag: "إضافة شرائح" },
+                    { name: "SlidesMania", url: "https://slidesmania.com/", desc: "قوالب عروض تقديمية تعليمية وتفاعلية مجانية ومبتكرة للمعلمين والطلاب.", tag: "قوالب تعليمية" },
+                    { name: "SlideModel", url: "https://slidemodel.com/", desc: "مكتبة ضخمة من قوالب والرسوم البيانية الاحترافية لبرنامج PowerPoint.", tag: "قوالب احترافية" },
+                    { name: "24Slides", url: "https://24slides.com/templates/free", desc: "قوالب عروض تقديمية مجانية عالية الجودة قابلة للتعديل بالكامل.", tag: "قوالب مجانية" },
+                    { name: "Tome AI", url: "https://tome.app/", desc: "سرد القصص والعروض التقديمية المدعومة بالصور والنصوص المولدة بالذكاء الاصطناعي.", tag: "عروض تفاعلية", isNew: true },
+                    { name: "Canva Presentations", url: "https://www.canva.com/presentations/", desc: "تصميم عروض تقديمية مذهلة مدعومة بأدوات Magic Design من كانفا.", tag: "تصميم شامل", isNew: true }
+                ]
+            },
+            {
+                id: "ebooks-stories",
+                title: "6- تصميم وإنتاج الكتب والقصص الرقمية",
+                icon: "fa-book-open-reader",
+                tools: [
+                    { name: "Book Creator", url: "https://bookcreator.com/", desc: "أفضل أداة للمعلمين والطلاب لتأليف كتب رقمية تفاعلية بالصوت والصورة والفيديو.", tag: "كتب تفاعلية", isNew: true },
+                    { name: "Storybird", url: "https://storybird.com/", desc: "منصة ملهمة لكتابة القصص المصورة وتطوير مهارات الكتابة الإبداعية للطلاب.", tag: "قصص مصورة" },
+                    { name: "StoryJumper", url: "https://www.storyjumper.com/", desc: "إنشاء وتصميم كتب وقصص أطفال رقمية وإمكانية الاستماع إليها أو طباعتها.", tag: "تأليف قصص", isNew: true },
+                    { name: "Mootion", url: "https://www.mootion.com/", desc: "تحويل القصص والنصوص إلى مشاهد قصصية مصورة وفيديوهات بالذكاء الاصطناعي.", tag: "قصص مرئية" },
+                    { name: "FlipHTML5", url: "https://fliphtml5.com/", desc: "تحويل ملفات PDF إلى كتب ومجلات إلكترونية تفاعلية بتأثير تقليب الصفحات.", tag: "كتب مقلبة", isNew: true }
+                ]
+            },
+            {
+                id: "scientific-research",
+                title: "7- مواقع البحث العلمي والدراسات العليا والترجمة",
+                icon: "fa-microscope",
+                tools: [
+                    { name: "Google Scholar (الباحث العلمي)", url: "https://scholar.google.com/", desc: "محرك البحث العلمي الأول للوصول إلى الرسائل الجامعية والأبحاث المحكمة.", tag: "محرك بحث علمي" },
+                    { name: "Semantic Scholar", url: "https://www.semanticscholar.org/", desc: "محرك بحث أكاديمي مدعوم بالذكاء الاصطناعي لتلخيص الأوراق العلمية وربطها.", tag: "محرك بحث علمي" },
+                    { name: "Consensus", url: "https://consensus.app/", desc: "محرك بحث علمي يستخرج الإجابات والنتائج مباشرة من الأبحاث المحكمة.", tag: "إجابات علمية", isNew: true },
+                    { name: "Elicit", url: "https://elicit.com/", desc: "مساعد بحثي ذكي لمراجعة الأدبيات العلمية واستخراج البيانات من الدراسات.", tag: "مراجعة أدبيات", isNew: true },
+                    { name: "Connected Papers", url: "https://www.connectedpapers.com/", desc: "رسم خرائط بصرية توضح الأبحاث المرتبطة بأي دراسة علمية.", tag: "خرائط بحثية", isNew: true },
+                    { name: "ResearchGate", url: "https://www.researchgate.net/", desc: "شبكة التواصل الأكاديمي للباحثين لتحميل الأبحاث والتواصل مع المؤلفين.", tag: "مصادر ومقالات" },
+                    { name: "دار المنظومة (AlMandumah)", url: "https://www.mandumah.com/", desc: "أكبر قاعدة بيانات عربية للأبحاث العلمية والرسائل الجامعية في مختلف التخصصات.", tag: "مقالات عربية", isNew: true },
+                    { name: "بنك المعرفة المصري (EKB)", url: "https://www.ekb.eg/", desc: "أضخم مكتبة رقمية توفر مصادر علمية عالمية مجانية للباحثين والطلاب.", tag: "مصادر شاملة", isNew: true },
+                    { name: "Z-Library / Open Library", url: "https://openlibrary.org/", desc: "مكتبات رقمية مفتوحة للوصول إلى ملايين الكتب والمراجع الأكاديمية.", tag: "كتب ومراجع" },
+                    { name: "MyBib (توثيق المراجع)", url: "https://www.mybib.com/", desc: "توليد الاقتباسات وتوثيق المراجع تلقائياً بنظام APA و MLA وغيرها مجاناً.", tag: "اقتباسات وتوثيق" },
+                    { name: "DeepL Translator", url: "https://www.deepl.com/translator", desc: "أدق مترجم يعتمد على الذكاء الاصطناعي لترجمة الأبحاث والنصوص الأكاديمية.", tag: "ترجمة نصوص 1" },
+                    { name: "Google Translate", url: "https://translate.google.com/", desc: "ترجمة فورية للنصوص والمستندات الكاملة والمواقع بأكثر من 130 لغة.", tag: "ترجمة نصوص 2" },
+                    { name: "QuillBot", url: "https://quillbot.com/", desc: "أداة إعادة الصياغة الأكاديمية والتدقيق اللغوي والترجمة للباحثين.", tag: "ترجمة وصياغة 3" },
+                    { name: "Maestra AI", url: "https://maestra.ai/", desc: "ترجمة الفيديوهات والمحاضرات العلمية وتفريغها نصياً ودبلجتها تلقائياً.", tag: "ترجمة فيديو 1" },
+                    { name: "Kapwing Subtitle AI", url: "https://www.kapwing.com/tools/subtitles", desc: "إضافة وترجمة النصوص المصاحبة للفيديوهات التعليمية تلقائياً.", tag: "ترجمة فيديو 2" },
+                    { name: "Rask AI", url: "https://www.rask.ai/", desc: "ترجمة الفيديوهات التعليمية إلى أكثر من 130 لغة مع الحفاظ على نبرة الصوت.", tag: "ترجمة فيديو 3" }
+                ]
+            },
+            {
+                id: "teachers-students",
+                title: "8- مواقع هامة للمعلمين والطلاب وحلول الرياضيات",
+                icon: "fa-chalkboard-user",
+                tools: [
+                    { name: "MagicSchool AI", url: "https://www.magicschool.ai/", desc: "أكثر من 60 أداة ذكاء اصطناعي مصممة خصيصاً للمعلمين لتحضير الدروس والتقييم.", tag: "مساعد المعلم" },
+                    { name: "SchoolAI", url: "https://schoolai.com/", desc: "مساحات تعلم آمنة مدعومة بالذكاء الاصطناعي تتيح للمعلم متابعة تفاعل كل طالب.", tag: "فصول ذكية" },
+                    { name: "WolframAlpha", url: "https://www.wolframalpha.com/", desc: "محرك حسابي ومعرفي خارق لحل أعقد مسائل الرياضيات والفيزياء والإحصاء.", tag: "علوم ورياضيات" },
+                    { name: "Symbolab", url: "https://www.symbolab.com/", desc: "حل المعادلات الرياضية والتفاضل والتكامل مع شرح خطوات الحل بالتفصيل.", tag: "حلول رياضية" },
+                    { name: "Cymath", url: "https://www.cymath.com/", desc: "أداة ذكية لحل مسائل الجبر والحساب خطوة بخطوة للطلاب.", tag: "حلول رياضية" },
+                    { name: "GeoGebra", url: "https://www.geogebra.org/", desc: "تطبيقات تفاعلية للهندسة والجبر والإحصاء والرسوم البيانية للمعلمين والطلاب.", tag: "هندسة تفاعلية", isNew: true },
+                    { name: "موقع ملزمتي (Mlzamty)", url: "https://www.mlzamty.com/", desc: "بوابة تعليمية عربية شاملة للمذكرات والمراجعات والملخصات الدراسية.", tag: "مذكرات دراسية" },
+                    { name: "GitHub / Replit", url: "https://replit.com/", desc: "بيئات برمجية سحابية لتعلم وكتابة وتشغيل الأكواد البرمجية مباشرة من المتصفح.", tag: "أكواد برمجية" }
+                ]
+            },
+            {
+                id: "training-courses",
+                title: "9- برامج تدريبية وكورسات وتصميم الحقائب التدريبية",
+                icon: "fa-award",
+                tools: [
+                    { name: "منصة إدراك (Edraak)", url: "https://www.edraak.org/", desc: "أكبر منصة عربية للمساقات التعليمية المفتوحة وتطوير مهارات المعلمين.", tag: "كورسات عربية", isNew: true },
+                    { name: "منصة رواق (Rwaq)", url: "https://www.rwaq.org/", desc: "مواد أكاديمية وتدريبية مجانية باللغة العربية في شتى المجالات العلمية.", tag: "كورسات عربية", isNew: true },
+                    { name: "Coursera", url: "https://www.coursera.org/", desc: "دورات تدريبية وشهادات معتمدة من كبرى الجامعات والشركات العالمية.", tag: "كورسات عالمية", isNew: true },
+                    { name: "Cisco Networking Academy", url: "https://www.netacad.com/", desc: "مسارات أكاديمية معتمدة في الشبكات والأمن السيبراني والذكاء الاصطناعي.", tag: "تدريب تقني", isNew: true },
+                    { name: "Articulate 360 (Storyline)", url: "https://articulate.com/", desc: "المعيار العالمي لتصميم وإنتاج الحقائب والبرمجيات التدريبية التفاعلية.", tag: "إنتاج حقائب" },
+                    { name: "Mini Course Generator", url: "https://minicoursegenerator.com/", desc: "تصميم دورات تدريبية مصغرة وتفاعلية بالذكاء الاصطناعي في دقائق.", tag: "تصميم دورات" }
+                ]
+            },
+            {
+                id: "self-learning",
+                title: "10- مصادر التعلم الذاتي عبر الويب",
+                icon: "fa-compass",
+                tools: [
+                    { name: "Khan Academy (أكاديمية خان)", url: "https://ar.khanacademy.org/", desc: "مكتبة دروس مجانية عالية الجودة في الرياضيات والعلوم والحوسبة لكل الأعمار.", tag: "تعلم مجاني", isNew: true },
+                    { name: "أكاديمية حسوب (Hsoub Academy)", url: "https://academy.hsoub.com/", desc: "مقالات وكتب ودروس عربية احترافية لتعلم البرمجة والتصميم والعمل الحر.", tag: "مهارات رقمية", isNew: true },
+                    { name: "W3Schools", url: "https://www.w3schools.com/", desc: "المرجع التفاعلي الأول لتعلم لغات تصميم وتطوير الويب والبرمجة عملياً.", tag: "تعلم البرمجة", isNew: true },
+                    { name: "TED-Ed", url: "https://ed.ted.com/", desc: "دروس رسوم متحركة قصيرة وملهمة مصحوبة بأسئلة ومناقشات لتوسيع المدارك.", tag: "دروس ملهمة", isNew: true },
+                    { name: "edX", url: "https://www.edx.org/", desc: "منصة التعليم المفتوح من جامعتي هارفارد وMIT للتعلم الذاتي في كافة العلوم.", tag: "تعليم جامعي", isNew: true },
+                    { name: "أكاديمية طويق / سطر", url: "https://satr.codes/", desc: "منصة عربية مجانية لتعلم البرمجة والتقنيات الحديثة بأسلوب تطبيقي.", tag: "برمجة بالعربي", isNew: true }
+                ]
+            },
+            {
+                id: "pc-utilities",
+                title: "11- مواقع وبرامج خدمية للكمبيوتر",
+                icon: "fa-laptop-code",
+                tools: [
+                    { name: "Ninite", url: "https://ninite.com/", desc: "تثبيت وتحديث أهم البرامج الأساسية للكمبيوتر دفعة واحدة وبشكل صامت وآمن.", tag: "تثبيت برامج" },
+                    { name: "موقع معتز (Mutaz.net)", url: "https://www.mutaz.net/", desc: "أشهر مكتبة عربية لتحميل البرامج والأدوات الخدمية وأنظمة التشغيل بروابط مباشرة.", tag: "مكتبة برامج" },
+                    { name: "AlternativeTo", url: "https://alternativeto.net/", desc: "اكتشاف أفضل البدائل المجانية ومفتوحة المصدر لأي برنامج مدفوع.", tag: "بدائل البرامج", isNew: true },
+                    { name: "TinyWow", url: "https://tinywow.com/", desc: "مجموعة ضخمة من الأدوات المجانية لمعالجة الصور والفيديو والملفات أونلاين.", tag: "أدوات سريعة", isNew: true }
+                ]
+            },
+            {
+                id: "image-ai",
+                title: "12- إنشاء الصور والتعديل عليها بالذكاء الاصطناعي",
+                icon: "fa-wand-magic-sparkles",
+                tools: [
+                    { name: "Adobe Firefly", url: "https://firefly.adobe.com/", desc: "منصة أدوبي لتوليد الصور والتأثيرات النصية وتعديل الخلفيات باحترافية عالية.", tag: "توليد صور" },
+                    { name: "Palette.fm", url: "https://palette.fm/", desc: "تلوين الصور القديمة بالأبيض والأسود تلقائياً بألوان واقعية مذهلة.", tag: "تلوين صور" },
+                    { name: "DreamStudio / Ideogram", url: "https://ideogram.ai/", desc: "توليد صور فنية وتصاميم تحتوي على نصوص مكتوبة بدقة عالية.", tag: "تصميم صور" },
+                    { name: "Remove.bg", url: "https://www.remove.bg/", desc: "إزالة خلفية أي صورة تلقائياً في ثوانٍ معدودة بدقة متناهية.", tag: "تعديل صور", isNew: true },
+                    { name: "Leonardo.Ai", url: "https://leonardo.ai/", desc: "منصة متكاملة لتوليد الرسومات التعليمية والشخصيات والأصول البصرية.", tag: "رسومات رقمية", isNew: true }
+                ]
+            },
+            {
+                id: "video-editing",
+                title: "13- إنشاء الفيديوهات والمونتاج والمؤثرات الصوتية",
+                icon: "fa-film",
+                tools: [
+                    { name: "Synthesia", url: "https://www.synthesia.io/", desc: "إنشاء فيديوهات تدريبية وتعليمية احترافية باستخدام متحدثين افتراضيين بالذكاء الاصطناعي.", tag: "متحدث افتراضي" },
+                    { name: "Fliki", url: "https://fliki.ai/", desc: "تحويل المقالات والنصوص إلى فيديوهات مع تعليق صوتي واقعي باللغة العربية.", tag: "فيديو وتعليق" },
+                    { name: "Runway ML", url: "https://runwayml.com/", desc: "استوديو متكامل لصناعة الفيديو والمونتاج وإزالة العناصر بالذكاء الاصطناعي.", tag: "مونتاج ذكي" },
+                    { name: "VideoToSFX", url: "https://www.videotosfx.com/", desc: "توليد مؤثرات صوتية متزامنة تلقائياً مع أحداث الفيديو بالذكاء الاصطناعي.", tag: "مؤثرات صوتية" },
+                    { name: "PopPop AI", url: "https://poppop.ai/", desc: "أدوات ذكية لمعالجة الصوت وعزل الموسيقى وتوليد المؤثرات للفيديوهات.", tag: "هندسة صوتية" },
+                    { name: "CapCut Web", url: "https://www.capcut.com/", desc: "محرر فيديو سحابي متكامل يدعم التفريغ التلقائي للنصوص والقوالب الجاهزة.", tag: "مونتاج سحابي", isNew: true }
+                ]
+            },
+            {
+                id: "text-to-video",
+                title: "14- تحويل النص والصورة إلى فيديو متحرك",
+                icon: "fa-video",
+                tools: [
+                    { name: "Kling AI", url: "https://klingai.com/", desc: "نموذج متطور لتوليد مقاطع فيديو واقعية عالية الدقة من الأوصاف النصية.", tag: "نص إلى فيديو" },
+                    { name: "D-ID", url: "https://www.d-id.com/", desc: "تحريك الصور الثابتة وجعلها تتحدث وتشرح الدروس بأصوات طبيعية.", tag: "تحريك صور" },
+                    { name: "Hedra", url: "https://www.hedra.com/", desc: "إنشاء شخصيات رقمية متحدثة ومغنية بتعابير وجه واقعية من صورة ونص.", tag: "شخصيات ناطقة" },
+                    { name: "Hailuo AI (MiniMax)", url: "https://hailuoai.video/", desc: "توليد مشاهد فيديو سينمائية متحركة بجودة عالية من النصوص.", tag: "فيديو سينمائي", isNew: true }
+                ]
+            },
+            {
+                id: "virtual-labs",
+                title: "15- المعامل الافتراضية والمحاكاة العلمية",
+                icon: "fa-flask",
+                tools: [
+                    { name: "PhET Interactive Simulations", url: "https://phet.colorado.edu/ar/", desc: "معامل محاكاة تفاعلية مجانية من جامعة كولورادو في الفيزياء والكيمياء والأحياء والرياضيات.", tag: "محاكاة علمية" },
+                    { name: "PraxiLabs (براكسيلابس)", url: "https://praxilabs.com/ar/", desc: "معامل علوم افتراضية ثلاثية الأبعاد تحاكي المختبرات الحقيقية بأمان تام.", tag: "معامل 3D" },
+                    { name: "Labster", url: "https://www.labster.com/", desc: "مختبرات افتراضية متقدمة للتعليم الثانوي والجامعي في العلوم الطبية والحيوية.", tag: "مختبرات جامعية", isNew: true },
+                    { name: "ChemCollective", url: "http://chemcollective.org/", desc: "مختبرات كيمياء افتراضية تتيح للطلاب إجراء التجارب الكيميائية أونلاين.", tag: "كيمياء افتراضية", isNew: true }
+                ]
+            },
+            {
+                id: "interactive-boards",
+                title: "16- السبورة التفاعلية وإدارة الفصول والأنفوجرافيك (إضافة شاملة)",
+                icon: "fa-chalkboard",
+                tools: [
+                    { name: "Padlet", url: "https://padlet.com/", desc: "حائط إلكتروني تفاعلي لتبادل الأفكار والمشاريع والملفات بين المعلم والطلاب.", tag: "حائط تفاعلي", isNew: true },
+                    { name: "Wakelet", url: "https://wakelet.com/", desc: "تنظيم وحفظ ومشاركة الروابط والمصادر التعليمية في مجموعات بصرية جذابة.", tag: "تنظيم محتوى", isNew: true },
+                    { name: "Miro", url: "https://miro.com/", desc: "سبورة بيضاء تعاونية لا نهائية لرسم الخرائط الذهنية والعصف الذهني الجماعي.", tag: "خرائط ذهنية", isNew: true },
+                    { name: "ClassDojo", url: "https://www.classdojo.com/", desc: "منصة إدارة سلوك الفصل والتواصل الفعال بين المعلم والطلاب وأولياء الأمور.", tag: "إدارة الفصل", isNew: true },
+                    { name: "Genially", url: "https://genially.com/", desc: "إنشاء صور تفاعلية، أنفوجرافيك، وألعاب هروب تعليمية (Escape Rooms) مذهلة.", tag: "محتوى تفاعلي", isNew: true },
+                    { name: "Napkin AI", url: "https://www.napkin.ai/", desc: "تحويل النصوص والشروحات إلى رسوم توضيحية ومخططات أنفوجرافيك فورية.", tag: "أنفوجرافيك ذكي", isNew: true }
+                ]
+            }
+        ];
+
+        const mainContainer = document.getElementById('mainContainer');
+        const filterPills = document.getElementById('filterPills');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const totalToolsEl = document.getElementById('totalTools');
+        const totalCategoriesEl = document.getElementById('totalCategories');
+
+        let activeFilter = 'all';
+
+        function initApp() {
+            let toolsCounter = 0;
+            totalCategoriesEl.textContent = categoriesData.length;
+
+            categoriesData.forEach(cat => {
+                toolsCounter += cat.tools.length;
+
+                // Create filter pill
+                const pill = document.createElement('button');
+                pill.className = 'filter-btn';
+                pill.dataset.filter = cat.id;
+                pill.textContent = cat.title.replace(/^\d+-\s*/, '');
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    pill.classList.add('active');
+                    activeFilter = cat.id;
+                    renderContent();
+                });
+                filterPills.appendChild(pill);
+            });
+
+            totalToolsEl.textContent = toolsCounter;
+
+            // "All" pill listener
+            filterPills.querySelector('[data-filter="all"]').addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeFilter = 'all';
+                renderContent();
+            });
+
+            renderContent();
+        }
+
+        function renderContent() {
+            const query = searchInput.value.trim().toLowerCase();
+            // Clear existing sections
+            document.querySelectorAll('.category-section').forEach(sec => sec.remove());
+
+            let visibleSections = 0;
+
+            categoriesData.forEach(cat => {
+                if (activeFilter !== 'all' && activeFilter !== cat.id) return;
+
+                const filteredTools = cat.tools.filter(tool => {
+                    return tool.name.toLowerCase().includes(query) ||
+                           tool.desc.toLowerCase().includes(query) ||
+                           tool.tag.toLowerCase().includes(query) ||
+                           cat.title.toLowerCase().includes(query);
+                });
+
+                if (filteredTools.length === 0) return;
+
+                visibleSections++;
+
+                const section = document.createElement('section');
+                section.className = 'category-section';
+                section.id = cat.id;
+
+                const cardsHTML = filteredTools.map(tool => `
+                    <article class="tool-card ${tool.isNew ? 'new-badge' : ''}">
+                        <div class="tool-top">
+                            <h3 class="tool-name">${tool.name}</h3>
+                            <p class="tool-desc">${tool.desc}</p>
+                        </div>
+                        <div class="tool-footer">
+                            <span class="tool-tag">${tool.tag}</span>
+                            <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="visit-btn">
+                                <span>زيارة الموقع</span>
+                                <i class="fa-solid fa-arrow-up-left-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+                `).join('');
+
+                section.innerHTML = `
+                    <div class="category-header">
+                        <h2 class="category-title">
+                            <span class="category-icon"><i class="fa-solid ${cat.icon}"></i></span>
+                            <span>${cat.title}</span>
+                        </h2>
+                        <span class="category-count">${filteredTools.length} أداة</span>
+                    </div>
+                    <div class="tools-grid">
+                        ${cardsHTML}
+                    </div>
+                `;
+
+                mainContainer.insertBefore(section, noResults);
+            });
+
+            noResults.style.display = visibleSections === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', renderContent);
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i><span>الوضع الليلي</span>';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i><span>الوضع النهاري</span>';
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        initApp();
+    </script>
+</body>
+</html>
